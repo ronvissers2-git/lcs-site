@@ -29,7 +29,7 @@ h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.15;margin:0 0 18px}
 .btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px}
 .btn:hover{background:#5a9a2f}
 .hero-img{margin:0;text-align:center}
-.hero-img img{max-height:460px;margin:0 auto;border-radius:10px}
+.hero-img img{width:auto;height:auto;max-width:100%;max-height:460px;margin:0 auto;border-radius:10px}
 figcaption{font-size:.78rem;color:var(--muted);margin-top:8px}
 .hero figcaption{color:#b9cadd}
 
