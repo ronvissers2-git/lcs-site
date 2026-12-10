@@ -5,7 +5,7 @@
   "scripts": {
     "serve": "http-server . -p 8080",
     "check:html": "html-validate index.html",
-    "check:links": "node tools/check-links.mjs",
+    "check:links": "node tools/check-links.mjs && node tools/check-fragments.mjs",
     "check:aspect": "node tools/check-aspect.mjs",
     "check:contrast": "node tools/check-contrast.mjs",
     "check:anchors": "node tools/check-anchors.mjs",

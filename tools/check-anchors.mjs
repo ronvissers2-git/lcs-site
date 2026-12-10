@@ -23,13 +23,23 @@ await withSite(async (browser, url) => {
           last = y;
         }
         const m = await page.evaluate((h) => {
+          const target = h.length > 1 ? document.getElementById(h.slice(1)) : null;
+          if (!target) return { missing: true };
+          const heading = target.matches('h1,h2,h3') ? target : target.querySelector('h2');
+          if (!heading) return { missingHeading: true };
           const hd = document.querySelector('.site-header').getBoundingClientRect();
-          const t = document.querySelector(`${h} h2`).getBoundingClientRect();
+          const t = heading.getBoundingClientRect();
           return { headerBottom: hd.bottom, top: t.top, bottom: t.bottom, vh: innerHeight };
         }, href);
+        const label = `${vp.name}px ${reduced ? 'reduced-motion' : 'smooth'} ${href}`;
+        if (m.missing || m.missingHeading) {
+          failed = true;
+          console.log(`FAIL ${label}: ${m.missing ? 'no element with that id' : 'target has no heading'}`);
+          continue;
+        }
         const ok = m.top >= m.headerBottom - 0.5 && m.bottom <= m.vh;
         if (!ok) failed = true;
-        console.log(`${ok ? 'PASS' : 'FAIL'} ${vp.name}px ${reduced ? 'reduced-motion' : 'smooth'} ${href}: header bottom ${m.headerBottom.toFixed(0)}, heading top ${m.top.toFixed(0)}`);
+        console.log(`${ok ? 'PASS' : 'FAIL'} ${label}: header bottom ${m.headerBottom.toFixed(0)}, heading top ${m.top.toFixed(0)}`);
         if (shots && !reduced && href === '#clusters') await page.screenshot({ path: `${shots}/anchor-${vp.name}-clusters.png` });
       }
       await ctx.close();
