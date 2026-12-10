@@ -1,0 +1,54 @@
+name: Site checks
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5.1.0
+      - uses: actions/setup-node@v6.5.0
+        with:
+          node-version: 22.14.0
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: HTML validation (html-validate)
+        run: npm run check:html
+      - name: Links and anchors (offline, local only)
+        run: npm run check:links
+      - name: Published files (_site has only site files and every referenced file)
+        run: npm run check:site
+      - name: Draft guard (noindex meta tag present)
+        run: npm run check:noindex
+      - name: Image aspect ratio within 2% at 390/768/1366
+        run: npm run check:aspect
+      - name: Colour contrast (axe-core, WCAG AA)
+        run: npm run check:contrast
+      - name: Nav anchors land with heading visible
+        run: npm run check:anchors
+      - name: Lighthouse CI (mobile + desktop, a11y and best-practices >= 95)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run check:lighthouse
+      - name: Lighthouse scores
+        if: always()
+        run: npm run check:lighthouse:summary
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          if-no-files-found: error
+          include-hidden-files: true

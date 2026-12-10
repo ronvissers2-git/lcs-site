@@ -1,0 +1,26 @@
+{
+  "name": "lcs-site-checks",
+  "private": true,
+  "description": "Dev-only quality checks for the static LCS draft site. The site itself has no build step.",
+  "scripts": {
+    "serve": "http-server . -p 8080",
+    "check:html": "html-validate index.html",
+    "check:links": "node tools/check-links.mjs && node tools/check-fragments.mjs",
+    "check:aspect": "node tools/check-aspect.mjs",
+    "check:contrast": "node tools/check-contrast.mjs",
+    "check:anchors": "node tools/check-anchors.mjs",
+    "check:lighthouse": "lhci autorun --config=lighthouserc.mobile.json && lhci autorun --config=lighthouserc.desktop.json",
+    "check:lighthouse:summary": "node tools/lh-summary.mjs",
+    "check": "npm run check:html && npm run check:links && npm run check:noindex && npm run check:site && npm run check:aspect && npm run check:contrast && npm run check:anchors && npm run check:lighthouse",
+    "check:noindex": "node tools/check-noindex.mjs",
+    "check:site": "node tools/check-site-files.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@lhci/cli": "0.14.0",
+    "html-validate": "9.5.5",
+    "http-server": "14.1.1",
+    "linkinator": "6.1.2",
+    "playwright": "1.52.0"
+  }
+}
