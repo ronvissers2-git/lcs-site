@@ -1,5 +1,7 @@
 :root{--navy:#0d2440;--blue:#0b6fb8;--green:#6aae3a;--green-dark:#3a7d1a;--ink:#1d2a38;--muted:#5b6b7b;--bg:#fff;--alt:#f3f7fa;--line:#dfe7ee;--amber:#fff4d6;--amber-ink:#7a5200;--header-h:61px}
 *{box-sizing:border-box}
+.skip-link{position:absolute;left:8px;top:-100px;z-index:20;background:#fff;color:var(--navy);font-weight:700;padding:10px 16px;border-radius:0 0 8px 8px;box-shadow:0 2px 10px rgba(13,36,64,.3)}
+.skip-link:focus{top:0}
 html{scroll-behavior:auto}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 section[id]{scroll-margin-top:var(--header-h)}
