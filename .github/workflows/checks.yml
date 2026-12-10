@@ -27,6 +27,8 @@ jobs:
         run: npm run check:html
       - name: Links and anchors (offline, local only)
         run: npm run check:links
+      - name: Draft guard (noindex meta tag present)
+        run: npm run check:noindex
       - name: Image aspect ratio within 2% at 390/768/1366
         run: npm run check:aspect
       - name: Colour contrast (axe-core, WCAG AA)
