@@ -22,6 +22,7 @@ export CHROME_PATH=/usr/bin/google-chrome   # path to your Chrome, for Lighthous
 npm run check:html        # html-validate
 npm run check:links       # local links, plus every href="#..." must match an id (external links are skipped)
 npm run check:noindex     # fails if the noindex robots meta tag is missing from index.html
+npm run check:site        # builds _site/ (only site files) and checks no tooling files and no missing referenced files
 npm run check:aspect      # images within 2% of natural aspect ratio at 390/768/1366px
 npm run check:contrast    # axe-core WCAG AA colour contrast at 390/768/1366px
 npm run check:anchors     # every nav link lands with its heading visible (also with reduced motion)
