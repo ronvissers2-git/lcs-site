@@ -1,7 +1,8 @@
-// Draft guard: index.html must keep <meta name="robots" content="noindex...">.
+// Draft guard (ignores HTML comments): index.html must keep <meta name="robots" content="noindex...">.
 import fs from 'fs';
 
-const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+// HTML comments are stripped first, so a commented-out tag does not count.
+const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
 const robots = [...html.matchAll(/<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>/gi)].map((m) => m[0]);
 const ok = robots.some((tag) => {
   const c = tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i);
