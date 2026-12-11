@@ -45,6 +45,7 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--navy);margin:0 0 10px}
 .cards{display:grid;gap:20px}
 .cards.four{grid-template-columns:repeat(4,1fr)}
 .cards.two{grid-template-columns:repeat(2,1fr)}
+.cards.three{grid-template-columns:repeat(3,1fr)}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 2px 10px rgba(13,36,64,.05);display:flex;flex-direction:column}
 .card h3{margin:0 0 10px;color:var(--navy);font-size:1.15rem}
 .audience{border-top:4px solid var(--blue)}
@@ -53,6 +54,8 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--navy);margin:0 0 10px}
 .pills li{background:#e6f2e0;color:#2f5d17;font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px}
 .cluster{border-top:4px solid var(--green)}
 .kicker{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:700;color:var(--green-dark);margin:0 0 6px}
+.specs{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px;font-size:.92rem}
+.est{margin:6px 0 0;font-size:.75rem;color:var(--muted)}
 .stat{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);color:var(--navy)}
 .note{margin-top:24px;background:#fff;border-left:4px solid var(--blue);padding:16px 20px;border-radius:6px}
 
@@ -76,6 +79,6 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--navy);margin:0 0 10px}
 .site-footer{background:#081829;color:#9fb3c6;font-size:.85rem;padding:20px 0}
 .site-footer p{margin:4px 0}
 
-@media (max-width:960px){.cards.four{grid-template-columns:repeat(2,1fr)}.hero-grid,.tech-grid{grid-template-columns:1fr}.hero-img img{max-height:360px}}
+@media (max-width:960px){.cards.three{grid-template-columns:1fr}.cards.four{grid-template-columns:repeat(2,1fr)}.hero-grid,.tech-grid{grid-template-columns:1fr}.hero-img img{max-height:360px}}
 @media (max-width:720px){:root{--header-h:82px}.site-header .wrap{padding:0 16px}.nav{flex-direction:column;align-items:flex-start;padding-top:8px;padding-bottom:8px;gap:4px}.brand-name{font-size:1rem}.brand-sub{font-size:.72rem}.nav nav{gap:2px 14px}.nav nav a{font-size:.82rem}}
 @media (max-width:600px){.cards.four,.cards.two{grid-template-columns:1fr}.section{padding:44px 0}.hero{padding:44px 0}}
