@@ -5,30 +5,47 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+# Default token permissions: none. Each job below grants only what it needs.
+permissions: {}
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    # Never deploy from a branch other than main (e.g. a manual run on a PR branch).
-    if: github.ref == 'refs/heads/main'
+  # Build and deploy are separate jobs (separate runners) as a workaround for
+  # actions/deploy-pages#451 / #458: when deploy-pages runs right after the upload
+  # in the same job, the artifact listing can briefly return "Found 0 artifact(s)".
+  # The hand-off between jobs adds enough delay for the artifact to become visible.
+  # Splitting also lets a failed deploy be re-run on its own ("Re-run failed jobs"),
+  # which reuses the artifact build already uploaded instead of uploading a second one.
+  build:
     runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read # checkout only; upload-pages-artifact uses the Actions runtime token
     steps:
       - uses: actions/checkout@v5.1.0
       - name: Copy only the site files into _site
         run: bash tools/build-site.sh
-      - uses: actions/configure-pages@v6.0.0
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: _site
+
+  deploy:
+    needs: build
+    # Never deploy from a branch other than main (e.g. a manual run on a PR branch).
+    # build is intentionally not gated, so a manual run on another branch still
+    # checks that the site builds and uploads, without deploying.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write # read the Pages config (configure-pages) and create the deployment
+      id-token: write # OIDC token that deploy-pages sends with the deployment
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # configure-pages lives here because it calls the Pages API; its outputs are unused.
+      - uses: actions/configure-pages@v6.0.0
       - id: deployment
         uses: actions/deploy-pages@v5.0.1
